@@ -117,3 +117,9 @@ cat tools/logs/fast.log
 4. **2 分钟**：误报分析——FP-7 健康检查与 C2 同形，单规则封顶 45 分、必须叠加证据。
 5. **2 分钟**：W4 的引擎可见性差异（tshark / Zeek / Suricata 对同一 pcap 结论不同）如何影响了本项目的输入层设计。
 6. **1 分钟**：Raven 误报研究 0.189 → 0.044 与本项目「归一化 + 上下文 + 打分」的同构关系。
+
+## GitHub 仓库
+
+公开地址：<https://github.com/tieqianhao/http-threat-detector>（`main` 分支）。
+
+仓库含全部源码、20 个单测、3 份检测报告、逐行 review 记录、8 条误报分析与六方交叉验证记录。约 134 MB 的原始 pcap 按 `.gitignore` 排除，可按「数据准备」一节的 URL 自行下载复现。推送状态与凭据处理说明见 `PUSH.md`。
