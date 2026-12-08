@@ -1,0 +1,10 @@
+# 大体积原始 pcap 不入库（GitHub 单文件 100MB 限制，且可按下发 URL 复现下载）
+data/*.pcap
+data/*.zip
+# 引擎运行产物
+tools/logs/
+tools/zeek-logs/
+__pycache__/
+*.pyc
+*.aria2
+.DS_Store
