@@ -1,0 +1,48 @@
+%YAML 1.1
+---
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "any"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    SSH_SERVERS: "$HOME_NET"
+    FTP_SERVERS: "$HOME_NET"
+    SIP_SERVERS: "$HOME_NET"
+    AFP_SERVERS: "$HOME_NET"
+    SMB_SERVERS: "$HOME_NET"
+    NNTP_SERVERS: "$HOME_NET"
+    LDAP_SERVERS: "$HOME_NET"
+    POSTGRESQL_SERVERS: "$HOME_NET"
+    VNC_SERVERS: "$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: 1521
+    SSH_PORTS: 22
+    SIP_PORTS: "[5060,5061]"
+    FTP_DATA_PORTS: "[20,21]"
+stream:
+  midstream: true
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          personality: IDS
+outputs:
+  - fast:
+      enabled: yes
+      filename: fast.log
+      append: no
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+rule-files: []

@@ -1,0 +1,5 @@
+# W5 交叉验证规则:与 Python 检测器的 R2/R5/R7 对齐
+# 注意:不写 flow:established —— W4 已实测缺握手的 midstream 流会漏检
+alert tcp any any -> any !80 (msg:"W5 - plaintext HTTP beacon URI on non-80 port"; flow:to_server; content:"POST /fakeurl.htm"; nocase; sid:900101; rev:1;)
+alert tcp any any -> any any (msg:"W5 - suspicious tool UA sqlmap"; flow:to_server; content:"sqlmap"; nocase; sid:900102; rev:1;)
+alert tcp any any -> any any (msg:"W5 - sensitive file probe .env"; flow:to_server; content:"GET /.env"; nocase; sid:900103; rev:1;)
